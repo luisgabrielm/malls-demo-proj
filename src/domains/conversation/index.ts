@@ -50,6 +50,9 @@ export async function handleNewMessageWebhook(webhook: NewMessageEvent) {
 
   const result = await agent.generate({
     messages,
+    options: {
+      contact: { displayName: contact.name },
+    },
   });
 
   messages.push(...result.responseMessages);
