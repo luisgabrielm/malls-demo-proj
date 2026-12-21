@@ -1,5 +1,9 @@
 import type { ToolSet } from 'ai';
 
-const toolset: ToolSet = {};
+import { searchStoresTool } from './stores.js';
+
+const toolset: ToolSet = {
+  searchStoresTool,
+};
 
 export default toolset;
