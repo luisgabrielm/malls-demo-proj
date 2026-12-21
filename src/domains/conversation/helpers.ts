@@ -1,6 +1,6 @@
-import { contacts, db } from '@/service/db/index.js';
+import { chatSessions, contacts, db } from '@/service/db/index.js';
 
-async function getOrCreateNewContact({
+export async function getOrCreateContact({
   telegramId,
   displayName,
 }: {
@@ -25,7 +25,36 @@ async function getOrCreateNewContact({
       .values(newContactValues)
       .returning();
 
-    return [null, newUser] as const;
+    return [null, newUser[0]] as const;
+  } catch (error) {
+    return [error] as const;
+  }
+}
+
+export async function getOrCreateActiveChatSession({
+  contactId,
+}: {
+  contactId: number;
+}) {
+  try {
+    const existingSession = await db.query.chatSessions.findFirst({
+      where: { contactId, status: 'active' },
+    });
+
+    if (existingSession) return [null, existingSession] as const;
+
+    const newSessionValues: typeof chatSessions.$inferInsert = {
+      contactId,
+      status: 'active',
+      context: { messages: [] },
+    };
+
+    const newSession = await db
+      .insert(chatSessions)
+      .values(newSessionValues)
+      .returning();
+
+    return [null, newSession[0]] as const;
   } catch (error) {
     return [error] as const;
   }
