@@ -1,4 +1,5 @@
 import { chatSessions, contacts, db } from '@/service/db/index.js';
+import { eq } from 'drizzle-orm';
 
 export async function getOrCreateContact({
   telegramId,
@@ -55,6 +56,38 @@ export async function getOrCreateActiveChatSession({
       .returning();
 
     return [null, newSession[0]] as const;
+  } catch (error) {
+    return [error] as const;
+  }
+}
+
+export async function updateChatSessionContext({
+  chatSessionId,
+  newContext,
+}: {
+  chatSessionId: number;
+  newContext: Record<string, unknown>;
+}) {
+  try {
+    await db
+      .update(chatSessions)
+      .set({ context: newContext })
+      .where(eq(chatSessions.id, chatSessionId));
+
+    return [null] as const;
+  } catch (error) {
+    return [error] as const;
+  }
+}
+
+export async function closeChatSession(chatSessionId: number) {
+  try {
+    await db
+      .update(chatSessions)
+      .set({ status: 'closed' })
+      .where(eq(chatSessions.id, chatSessionId));
+
+    return [null] as const;
   } catch (error) {
     return [error] as const;
   }
