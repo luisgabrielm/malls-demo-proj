@@ -9,7 +9,14 @@ app.post('/webhooks', async c => {
 
   const parsedBody = parseTelegramEvent(body);
 
-  if (parsedBody.type !== 'unknown') handleNewMessageWebhook(parsedBody);
+  // For this demo, I'm being very selective about the webhook events the app handles.
+  // In a real project, this could cover a broader range of events.
+  if (
+    parsedBody.type !== 'unknown' &&
+    parsedBody.data.message.chat.type === 'private'
+  ) {
+    handleNewMessageWebhook(parsedBody);
+  }
 
   return c.text('ok');
 });
