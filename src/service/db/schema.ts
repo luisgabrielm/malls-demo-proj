@@ -1,3 +1,4 @@
+import type { ModelMessage } from 'ai';
 import { sql } from 'drizzle-orm';
 import { check, integer, sqliteTable, text } from 'drizzle-orm/sqlite-core';
 
@@ -13,6 +14,10 @@ export const contacts = sqliteTable('contacts', {
   telegramId: text('telegram_id').notNull().unique(),
   name: text('name'),
 });
+
+export type ChatSessionContext = {
+  messages: ModelMessage[];
+};
 
 export const chatSessions = sqliteTable(
   'chat_sessions',
@@ -30,9 +35,9 @@ export const chatSessions = sqliteTable(
       .notNull()
       .references(() => contacts.id, { onDelete: 'cascade' }),
     context: text('context', { mode: 'json' })
-      .$type<Record<string, unknown>>()
+      .$type<ChatSessionContext>()
       .notNull()
-      .default({}),
+      .default({ messages: [] }),
   },
   table => [
     check('chat_sessions_status_check', sql`${table.status} in ('active', 'closed')`),

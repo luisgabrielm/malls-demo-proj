@@ -1,4 +1,5 @@
 import { chatSessions, contacts, db } from '@/service/db/index.js';
+import type { ChatSessionContext } from '@/service/db/schema.js';
 import { eq } from 'drizzle-orm';
 
 export async function getOrCreateContact({
@@ -78,7 +79,7 @@ export async function updateChatSessionContext({
   newContext,
 }: {
   chatSessionId: number;
-  newContext: Record<string, unknown>;
+  newContext: ChatSessionContext;
 }) {
   try {
     await db

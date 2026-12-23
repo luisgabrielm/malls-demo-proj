@@ -38,9 +38,7 @@ export async function handleNewMessageWebhook(webhook: NewMessageEvent) {
   if (webhook.data.message.text === '/reset')
     return await handleContextReset(telegramChatId, chatSession.id);
 
-  const messages: ModelMessage[] = [
-    ...((chatSession.context.history as ModelMessage[]) || []),
-  ];
+  const messages = [...chatSession.context.messages];
 
   const newModelMessage: ModelMessage = {
     role: 'user',
@@ -60,7 +58,7 @@ export async function handleNewMessageWebhook(webhook: NewMessageEvent) {
 
   await updateChatSessionContext({
     chatSessionId: chatSession.id,
-    newContext: { ...chatSession.context, history: messages },
+    newContext: { ...chatSession.context, messages },
   });
 
   const response: TextOutboundMessage = {
