@@ -21,6 +21,7 @@ export async function handleNewMessageWebhook(webhook: NewMessageEvent) {
 
   const [contactFetchError, contact] = await getOrCreateContact({
     telegramId: telegramChatId,
+    displayName: webhook.data.message.chat.first_name,
   });
 
   if (contactFetchError || !contact)

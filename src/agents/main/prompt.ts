@@ -1,6 +1,6 @@
 import malls from '@/data/shoppings.js';
 
-export default function prompt({ name }: { name?: string } = {}) {
+export default function prompt({ name }: { name?: string | null } = {}) {
   let mallsContext = '';
   for (const mall of malls) {
     mallsContext += `### ${mall.name}\n`;

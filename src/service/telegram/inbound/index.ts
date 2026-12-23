@@ -6,6 +6,8 @@ const messageSchema = z.looseObject({
   chat: z.looseObject({
     id: z.number().int(),
     type: z.enum(['private', 'group', 'supergroup', 'channel']),
+    first_name: z.string().optional(),
+    last_name: z.string().optional(),
   }),
 });
 

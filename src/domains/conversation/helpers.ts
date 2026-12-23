@@ -13,7 +13,19 @@ export async function getOrCreateContact({
       where: { telegramId },
     });
 
-    if (existingContact) return [null, existingContact] as const;
+    if (existingContact) {
+      if (!existingContact.name && displayName) {
+        const [updatedContact] = await db
+          .update(contacts)
+          .set({ name: displayName })
+          .where(eq(contacts.id, existingContact.id))
+          .returning();
+
+        return [null, updatedContact] as const;
+      }
+
+      return [null, existingContact] as const;
+    }
 
     const newContactValues: typeof contacts.$inferInsert = {
       telegramId,

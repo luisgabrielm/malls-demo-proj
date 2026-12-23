@@ -19,6 +19,6 @@ export const agent = new ToolLoopAgent({
   callOptionsSchema,
   prepareCall: ({ options, ...settings }) => ({
     ...settings,
-    instructions: prompt(),
+    instructions: prompt({ name: options.contact?.displayName }),
   }),
 });

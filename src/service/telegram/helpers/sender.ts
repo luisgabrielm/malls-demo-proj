@@ -32,12 +32,12 @@ function createRequest(
     ...contentBody,
   };
 
-  if (!destination.messageThreadId) {
+  if (destination.messageThreadId) {
     body.message_thread_id = destination.messageThreadId;
   }
 
   if (options?.disableNotification)
-    body.disableNotification = options.disableNotification;
+    body.disable_notification = options.disableNotification;
   if (options?.protectContent) body.protect_content = options.protectContent;
   if (options?.replyToMessageId)
     body.reply_parameters = { message_id: options.replyToMessageId };
