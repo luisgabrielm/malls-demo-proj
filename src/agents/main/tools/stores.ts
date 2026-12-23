@@ -20,10 +20,10 @@ async function execute({ store_name, mall_name }: z.infer<typeof inputSchema>) {
 
   const shopping = shoppings.find(s => s.name === mall_name);
   if (!shopping)
-    return 'Error searching for stores. Unkown mall provided in mall_name';
+    return 'Error searching for stores. Unknown mall provided in mall_name';
 
   const [error, result] = await searchStores(store_name, shopping.id);
-  if (error || !result) return 'Unkown error searching for stores';
+  if (error || !result) return 'Unknown error searching for stores';
 
   if (result.length === 0) return 'No stores found';
 

@@ -17,7 +17,7 @@ export async function handleNewMessageWebhook(webhook: NewMessageEvent) {
   const telegramChatId = webhook.data.message.chat.id.toString();
 
   if (webhook.type !== 'text')
-    return await handleUnsuportedMessageType(telegramChatId, webhook.type);
+    return await handleUnsupportedMessageType(telegramChatId);
 
   const [contactFetchError, contact] = await getOrCreateContact({
     telegramId: telegramChatId,
@@ -75,10 +75,7 @@ export async function handleNewMessageWebhook(webhook: NewMessageEvent) {
   return;
 }
 
-async function handleUnsuportedMessageType(
-  telegramChatId: string,
-  type: string,
-) {
+async function handleUnsupportedMessageType(telegramChatId: string) {
   const responseMessage: TextOutboundMessage = {
     content: {
       type: 'text',
@@ -95,7 +92,7 @@ async function handleServiceError(telegramChatId: string, error: unknown) {
   const responseMessage: TextOutboundMessage = {
     content: {
       type: 'text',
-      text: 'Unkown error',
+      text: 'Unknown error',
     },
   };
 

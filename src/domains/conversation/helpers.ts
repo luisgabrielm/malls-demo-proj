@@ -34,12 +34,12 @@ export async function getOrCreateContact({
 
     if (displayName) newContactValues.name = displayName;
 
-    const newUser = await db
+    const newContact = await db
       .insert(contacts)
       .values(newContactValues)
       .returning();
 
-    return [null, newUser[0]] as const;
+    return [null, newContact[0]] as const;
   } catch (error) {
     return [error] as const;
   }
