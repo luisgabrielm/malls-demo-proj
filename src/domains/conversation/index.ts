@@ -52,7 +52,12 @@ export async function handleNewMessageWebhook(webhook: NewMessageEvent) {
     options: {
       contact: { displayName: contact.name },
     },
+  }).catch(async error => {
+    await handleServiceError(telegramChatId, error);
+    return null;
   });
+
+  if (!result) return;
 
   messages.push(...result.responseMessages);
 
