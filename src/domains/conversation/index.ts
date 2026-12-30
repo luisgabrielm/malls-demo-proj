@@ -37,6 +37,8 @@ export async function handleNewMessageWebhook(webhook: NewMessageEvent) {
 
   if (webhook.data.message.text === '/reset')
     return await handleContextReset(telegramChatId, chatSession.id);
+  if (webhook.data.message.text === '/start')
+    return await handleStartCommand(telegramChatId);
 
   const messages = [...chatSession.context.messages];
 
@@ -47,15 +49,17 @@ export async function handleNewMessageWebhook(webhook: NewMessageEvent) {
 
   messages.push(newModelMessage);
 
-  const result = await agent.generate({
-    messages,
-    options: {
-      contact: { displayName: contact.name },
-    },
-  }).catch(async error => {
-    await handleServiceError(telegramChatId, error);
-    return null;
-  });
+  const result = await agent
+    .generate({
+      messages,
+      options: {
+        contact: { displayName: contact.name },
+      },
+    })
+    .catch(async error => {
+      await handleServiceError(telegramChatId, error);
+      return null;
+    });
 
   if (!result) return;
 
@@ -109,6 +113,29 @@ async function handleContextReset(
     content: {
       type: 'text',
       text: 'Active chat session closed. Next message will ignore previous ones',
+    },
+  };
+
+  await telegram.sendMessages(responseMessage, { chatId: telegramChatId });
+}
+
+async function handleStartCommand(telegramChatId: string) {
+  const responseMessage: TextOutboundMessage = {
+    content: {
+      type: 'text',
+      text: `This is a demo application by Luis Gabriel for a junior developer role at The Agile Monkeys.
+
+The idea was to build a simple Telegram chatbot for a fictional shopping mall company named Monkey Malls. It's inspired by AI Findr and my years of experience at Multiplan.
+
+Sample messages:
+- “Where is Nike at Oakwood Centre?”
+- “Is there a Waterstones at Brookside Gardens?”
+- “What movies are showing at Summit Plaza?”
+- “What time do stores close at Brookside Square on Sundays?”
+
+Hope you like it.
+
+Full source at: https://github.com/luisgabrielm/malls-demo-proj`,
     },
   };
 
