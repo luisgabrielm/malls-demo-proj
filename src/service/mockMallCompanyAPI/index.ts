@@ -12,8 +12,10 @@ export async function searchStores(searchTerm: string, shoppingId: string) {
 
     const fuse = new Fuse(candidates, {
       keys: [
-        { name: 'name', weight: 0.6 },
-        { name: 'description', weight: 0.4 },
+        { name: 'name', weight: 0.5 },
+        { name: 'categories', weight: 0.2 },
+        { name: 'keywords', weight: 0.2 },
+        { name: 'description', weight: 0.1 },
       ],
       threshold: 0.3,
       ignoreLocation: true,
