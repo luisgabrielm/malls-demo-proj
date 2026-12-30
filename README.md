@@ -14,7 +14,7 @@ I wrote most of the code manually to showcase my understanding and judgement, dr
 
 ## Demo
 
-[Try the bot on Telegram](https://t.me/MonkeyMallsBot) (The bot might be low on the first message as the Railway environment sleeps when inactive)
+[Try the bot on Telegram](https://t.me/MonkeyMallsBot) (The bot might be slow on the first message as the Railway environment sleeps when inactive)
 
 Send the bot a message in a private Telegram chat. Here are some examples:
 
