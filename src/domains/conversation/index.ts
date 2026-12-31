@@ -1,7 +1,10 @@
 import { agent } from '@/agents/main/index.js';
 import type { ParsedTelegramEvent } from '@/service/telegram/inbound/index.js';
 import { Telegram } from '@/service/telegram/index.js';
-import type { TextOutboundMessage } from '@/service/telegram/telegram.types.js';
+import type {
+  RichMarkdownOutboundMessage,
+  TextOutboundMessage,
+} from '@/service/telegram/telegram.types.js';
 import type { ModelMessage } from 'ai';
 import {
   closeChatSession,
@@ -70,11 +73,22 @@ export async function handleNewMessageWebhook(webhook: NewMessageEvent) {
     newContext: { ...chatSession.context, messages },
   });
 
-  const response: TextOutboundMessage = {
-    content: { type: 'text', text: result.text },
+  const response: RichMarkdownOutboundMessage = {
+    content: { type: 'rich_markdown', markdown: result.text },
   };
 
-  await telegram.sendMessages(response, { chatId: telegramChatId });
+  const deliveries = await telegram.sendMessages(response, {
+    chatId: telegramChatId,
+  });
+
+  for (const [error] of deliveries) {
+    if (error) {
+      console.error(
+        '[conversation_reply]',
+        error instanceof Error ? error.message : 'Telegram delivery failed',
+      );
+    }
+  }
 
   return;
 }
