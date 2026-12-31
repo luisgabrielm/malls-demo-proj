@@ -15,9 +15,17 @@ export function createMessageRequest(
   destination: TelegramDestination,
 ): TelegramMessageRequest {
   switch (message.content.type) {
-    case 'text':
+    case 'text': {
       const body = createTextMessageBody(message.content);
       return createRequest('/sendMessage', body, destination, message.options);
+    }
+    case 'rich_markdown':
+      return createRequest(
+        '/sendRichMessage',
+        { rich_message: { markdown: message.content.markdown } },
+        destination,
+        message.options,
+      );
   }
 }
 

@@ -67,7 +67,9 @@ For text messages, the handler finds or creates the contact and their active ses
 
 The agent has access to tools that retrieve information relevant to the user's query. The functions in [`src/service/mockMallCompanyAPI/index.ts`](src/service/mockMallCompanyAPI/index.ts) simulate an external API for searching stores and listing movie sessions. Mall locations and opening hours are included directly in the agent's instructions.
 
-After the agent returns its response, the handler saves the updated conversation history, including tool interactions, to SQLite. It then sends the final text to the user through the custom Telegram API integration.
+After the agent returns its response, the handler saves the updated conversation history, including tool interactions, to SQLite. It then sends the final response to the user through the custom Telegram API integration.
+
+Use an up-to-date official Telegram app to display formatted replies correctly.
 
 ## Project structure
 

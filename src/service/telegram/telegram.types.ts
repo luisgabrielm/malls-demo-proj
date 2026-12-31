@@ -33,4 +33,12 @@ export type TextOutboundMessageContent = {
 export type TextOutboundMessage =
   OutboundMessageEnvelope<TextOutboundMessageContent>;
 
-export type OutboundMessage = TextOutboundMessage;
+export type RichMarkdownOutboundMessageContent = {
+  type: 'rich_markdown';
+  markdown: string;
+};
+
+export type RichMarkdownOutboundMessage =
+  OutboundMessageEnvelope<RichMarkdownOutboundMessageContent>;
+
+export type OutboundMessage = TextOutboundMessage | RichMarkdownOutboundMessage;
