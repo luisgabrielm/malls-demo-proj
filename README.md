@@ -67,9 +67,9 @@ For text messages, the handler finds or creates the contact and their active ses
 
 The agent has access to tools that retrieve information relevant to the user's query. The functions in [`src/service/mockMallCompanyAPI/index.ts`](src/service/mockMallCompanyAPI/index.ts) simulate an external API for searching stores and listing movie sessions. Mall locations and opening hours are included directly in the agent's instructions.
 
-After the agent returns its response, the handler saves the updated conversation history, including tool interactions, to SQLite. It then sends the final response as native Telegram Rich Markdown through `sendRichMessage`, so formatting such as bold mall names and lists renders in supported Telegram apps. Command and service messages use ordinary plain-text `sendMessage` replies.
+After the agent returns its response, the handler saves the updated conversation history, including tool interactions, to SQLite. It then sends the final response to the user through the custom Telegram API integration.
 
-Use an up-to-date official Telegram app for the demo. Apps without Rich Message support may show an unsupported-message notice. Markdown is passed directly to Telegram without conversion or automatic fallback; delivery errors are logged. Conversation history keeps the original model output.
+Use an up-to-date official Telegram app to display formatted replies correctly.
 
 ## Project structure
 
